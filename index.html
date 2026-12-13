@@ -8,9 +8,9 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
   :root {
-    --bg1: #fdfaef;
-    --bg2: #e8f0fe;
-    --card: #fffbf5;
+    --bg1: #fdf6e8;
+    --bg2: #e4efff;
+    --card: #fffcf6;
     --ink: #3d3b4f;
     --muted: #8c8a9e;
     --line: #f0e8de;
@@ -22,11 +22,11 @@
     
     --ok: #62c99f;
     --ok-soft: #e6f8f0;
-    --fail: #f4a261; /* Мягкий оранжевый вместо пугающего красного */
+    --fail: #f4a261;
     --fail-soft: #fef3e6;
     --warn: #f2b544;
     
-    --radius: 24px;
+    --radius: 28px;
     --font: 'Nunito', 'Segoe UI', 'Arial', sans-serif;
     --mono: 'SF Mono', 'Consolas', 'Courier New', monospace;
   }
@@ -38,6 +38,24 @@
     font-family: var(--font);
     color: var(--ink);
     padding: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  body::before, body::after {
+    content: '';
+    position: fixed;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(108, 138, 237, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+    animation: float 15s ease-in-out infinite;
+  }
+  body::before { top: -100px; left: -100px; }
+  body::after { bottom: -100px; right: -100px; background: radial-gradient(circle, rgba(255, 158, 125, 0.15) 0%, transparent 70%); animation-delay: -7s; }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, -30px) scale(1.1); }
   }
 
   .card {
@@ -46,16 +64,26 @@
     padding: 32px 26px 26px;
     width: 100%; max-width: 440px;
     text-align: center;
-    box-shadow: 0 24px 60px rgba(108, 138, 237, 0.1), 0 4px 12px rgba(0,0,0,0.03);
+    box-shadow: 
+      0 30px 70px rgba(108, 138, 237, 0.15), 
+      0 8px 20px rgba(0,0,0,0.04),
+      inset 0 1px 0 rgba(255,255,255,0.8);
     position: relative;
     overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.8);
+    z-index: 1;
   }
 
   .card::before {
     content: '';
-    position: absolute; top: 0; left: 0; right: 0; height: 6px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    position: absolute; top: 0; left: 0; right: 0; height: 8px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--ok));
+    background-size: 200% 100%;
+    animation: gradientShift 6s ease infinite;
+  }
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
   }
 
   .start-visual {
@@ -73,13 +101,18 @@
 
   .start-visual-center {
     position: absolute;
-    width: 60px; height: 60px;
+    width: 70px; height: 70px;
     background: var(--card);
     border: 4px solid var(--accent-soft);
     border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-size: 32px;
-    box-shadow: 0 0 20px rgba(108, 138, 237, 0.15);
+    font-size: 36px;
+    box-shadow: 0 0 30px rgba(108, 138, 237, 0.2);
+    animation: centerPulse 3s ease-in-out infinite;
+  }
+  @keyframes centerPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(108, 138, 237, 0.2); }
+    50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(108, 138, 237, 0.3); }
   }
 
   .kicker {
@@ -89,9 +122,13 @@
   }
 
   .main-title {
-    font-size: 32px; margin: 0 0 16px;
-    color: var(--ink); font-weight: 900;
+    font-size: 36px; margin: 0 0 16px;
+    font-weight: 900;
     line-height: 1.1;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .main-desc {
@@ -109,7 +146,7 @@
   .stat-pill {
     background: #fcfaf7;
     border: 1.5px solid var(--line);
-    border-radius: 12px;
+    border-radius: 14px;
     padding: 10px 14px;
     font-family: var(--mono);
     font-size: 11px; font-weight: 700;
@@ -128,13 +165,22 @@
     background: linear-gradient(135deg, var(--accent), #87a3f5);
     color: #fff;
     font-size: 18px; font-weight: 900; letter-spacing: 1px;
-    padding: 18px; border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(108, 138, 237, 0.3);
+    padding: 18px; border-radius: 18px;
+    box-shadow: 
+      0 8px 0 #5470c9, 
+      0 12px 24px rgba(108, 138, 237, 0.3);
     text-transform: uppercase;
     margin-bottom: 12px;
-    transition: transform 0.15s;
+    transition: transform 0.1s, box-shadow 0.1s;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    font-family: var(--font);
   }
-  .btn-main:active { transform: scale(0.96); }
+  .btn-main:active { 
+    transform: translateY(4px); 
+    box-shadow: 0 4px 0 #5470c9, 0 6px 12px rgba(108, 138, 237, 0.3);
+  }
 
   .progress-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
   .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); transition: all 0.4s ease; }
@@ -145,10 +191,24 @@
   .dot.bonus.current { background: var(--accent-2); transform: scale(1.5); box-shadow: 0 0 0 4px var(--accent-2-soft); }
 
   .code-display {
-    font-size: 42px; font-weight: 900; letter-spacing: 6px; min-height: 68px;
+    font-size: 42px; font-weight: 900; letter-spacing: 6px; min-height: 90px;
     display: flex; align-items: center; justify-content: center; margin: 14px 0;
-    color: var(--accent); background: var(--accent-soft); border-radius: 16px;
-    transition: opacity 0.3s ease, transform 0.3s ease; opacity: 0; transform: scale(0.8);
+    color: var(--accent); 
+    background: linear-gradient(180deg, #f5f8ff 0%, var(--accent-soft) 100%);
+    border-radius: 18px;
+    border: 3px solid #e0e8ff;
+    position: relative;
+    transition: opacity 0.3s ease, transform 0.3s ease; 
+    opacity: 0; transform: scale(0.8);
+    box-shadow: inset 0 2px 8px rgba(108, 138, 237, 0.08);
+  }
+  .code-display::before {
+    content: '● ● ●';
+    position: absolute;
+    top: 8px; left: 12px;
+    font-size: 8px;
+    letter-spacing: 4px;
+    color: #c5d0ee;
   }
   .code-display.show { opacity: 1; transform: scale(1); animation: wordPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
   @keyframes wordPop { 0% { transform: scale(0.7); opacity: 0; } 60% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
@@ -159,15 +219,16 @@
     font-weight: 800; letter-spacing: 0.5px; 
   }
   
-  .timer-bar { height: 12px; background: #f0ece6; border-radius: 6px; overflow: hidden; margin: 12px 0 18px; border: 2px solid #fff; }
-  .timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--ok), var(--warn)); border-radius: 4px; transition: width 0.1s linear; }
+  .timer-bar { height: 14px; background: #f0ece6; border-radius: 7px; overflow: hidden; margin: 12px 0 18px; border: 2px solid #fff; box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); }
+  .timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--ok), var(--warn)); border-radius: 5px; transition: width 0.1s linear; }
 
   input[type="text"] {
     width: 100%; padding: 16px; font-size: 28px; text-align: center;
-    border: 3px solid var(--line); border-radius: 16px; outline: none;
+    border: 3px solid var(--line); border-radius: 18px; outline: none;
     background: #fcfaf7; color: var(--ink); font-family: var(--font); font-weight: 900;
     letter-spacing: 4px; text-transform: uppercase; margin-bottom: 12px;
     transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    -webkit-appearance: none;
   }
   input[type="text"]:focus { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 4px rgba(108, 138, 237, 0.15); }
   input[type="text"]:disabled { opacity: 0.5; }
@@ -187,22 +248,34 @@
 
   button {
     width: 100%; padding: 16px; font-size: 16px; font-weight: 800;
-    border: none; border-radius: 14px; cursor: pointer;
+    border: none; border-radius: 16px; cursor: pointer;
     background: linear-gradient(135deg, var(--accent), #87a3f5); color: #fff;
-    font-family: var(--font); box-shadow: 0 6px 16px rgba(108, 138, 237, 0.3);
-    transition: transform 0.15s, box-shadow 0.2s;
+    font-family: var(--font); 
+    box-shadow: 0 6px 0 #5470c9, 0 8px 16px rgba(108, 138, 237, 0.25);
+    transition: transform 0.1s, box-shadow 0.1s;
     margin-bottom: 10px;
   }
-  button:active { transform: scale(0.96); }
-  button:disabled { opacity: 0.4; cursor: default; box-shadow: none; }
-  button.soft { background: #fcfaf7; color: var(--ink); border: 2px solid var(--line); box-shadow: none; }
-  button.soft:active { background: #f5efe8; }
+  button:active { 
+    transform: translateY(3px); 
+    box-shadow: 0 3px 0 #5470c9, 0 4px 8px rgba(108, 138, 237, 0.25);
+  }
+  button:disabled { opacity: 0.4; cursor: default; box-shadow: none; transform: none; }
+  button.soft { 
+    background: #fcfaf7; color: var(--ink); 
+    border: 2px solid var(--line); 
+    box-shadow: 0 4px 0 #e8dfd1, 0 6px 12px rgba(0,0,0,0.05);
+  }
+  button.soft:active { 
+    transform: translateY(2px); 
+    background: #f5efe8;
+    box-shadow: 0 2px 0 #e8dfd1, 0 3px 6px rgba(0,0,0,0.05);
+  }
 
   .pause-btn {
     position: absolute; top: 18px; right: 18px; width: auto; padding: 8px 14px;
     font-size: 12px; font-weight: 800; letter-spacing: 0.5px;
     background: #fcfaf7; color: var(--muted); border: 2px solid var(--line);
-    border-radius: 12px; margin: 0; box-shadow: none;
+    border-radius: 12px; margin: 0; box-shadow: 0 3px 0 #e8dfd1;
   }
 
   .score-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 14px; padding: 0 4px; color: var(--muted); font-weight: 700; }
@@ -214,6 +287,11 @@
     display: inline-block; background: var(--accent-2-soft); color: var(--accent-2);
     font-size: 12px; font-weight: 900; padding: 6px 14px; border-radius: 20px;
     margin-bottom: 12px; letter-spacing: 1px; text-transform: uppercase;
+    animation: badgePulse 2s ease-in-out infinite;
+  }
+  @keyframes badgePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
   }
 
   .message { min-height: 26px; font-size: 16px; font-weight: 800; margin-bottom: 10px; transition: color 0.2s; }
@@ -223,7 +301,13 @@
   @keyframes msgFail { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 
   .final { font-size: 16px; line-height: 1.7; color: var(--muted); font-weight: 700; }
-  .final b { color: var(--accent); font-size: 42px; display: block; margin: 8px 0; }
+  .final b { 
+    color: var(--accent); font-size: 48px; display: block; margin: 8px 0;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
   .final small { font-size: 14px; color: var(--muted); }
 
   .name-input {
@@ -238,7 +322,6 @@
   .avatar-title { font-size: 12px; color: var(--muted); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
   .avatar-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-bottom: 4px; }
   
-  /* Обновлённые стили для эмодзи-аватарок */
   .avatar-option {
     aspect-ratio: 1; border-radius: 50%; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
@@ -248,12 +331,18 @@
     transition: transform 0.15s, background 0.2s, border-color 0.2s;
     box-shadow: 0 2px 6px rgba(0,0,0,0.05); margin: 0; user-select: none;
   }
-  .avatar-option:hover { transform: scale(1.1); background: #f0ece6; }
+  .avatar-option:hover { transform: scale(1.1) rotate(-5deg); background: #f0ece6; }
   .avatar-option.selected { 
     border-color: var(--accent); 
     background: var(--accent-soft); 
     transform: scale(1.15); 
-    box-shadow: 0 4px 12px rgba(108, 138, 237, 0.2); 
+    box-shadow: 0 4px 12px rgba(108, 138, 237, 0.25);
+    animation: wobble 2s ease-in-out infinite;
+  }
+  @keyframes wobble {
+    0%, 100% { transform: scale(1.15) rotate(0deg); }
+    25% { transform: scale(1.15) rotate(-3deg); }
+    75% { transform: scale(1.15) rotate(3deg); }
   }
 
   .records { margin-top: 18px; text-align: left; }
@@ -272,7 +361,6 @@
   .record-name { flex: 1; text-align: left; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .record-score { font-weight: 900; color: var(--accent); flex-shrink: 0; text-align: right; }
 
-  /* Обновлённый стиль для аватарки в рекордах */
   .record-avatar { 
     width: 32px; height: 32px; border-radius: 50%; 
     display: flex; align-items: center; justify-content: center; 
@@ -348,7 +436,7 @@
     <div id="hint" class="hint"></div>
     <div id="codeDisplay" class="code-display"></div>
     <div class="timer-bar"><div id="timerFill" class="timer-fill"></div></div>
-    <input type="text" id="answerInput" placeholder="Печатай здесь..." autocomplete="off" autocapitalize="characters" disabled>
+    <input type="text" id="answerInput" placeholder="Печатай здесь..." autocomplete="off" autocapitalize="characters" inputmode="text" disabled>
     <button id="submitBtn" disabled>Готово!</button>
     <div id="message" class="message" role="status" aria-live="polite"></div>
   </div>
@@ -398,22 +486,22 @@
   const HINT_DELAY = 6000;
   const EXTRA_TIME = 10000;
 
-  // Эмодзи-аватарки для детей
   const AVATARS = ['🐱', '🐶', '🐻', '🦊', '🐸', '🐼', '🤖', '🚀'];
 
-  // Простые, понятные слова для детей 6-8 лет
   const WORDS_3 = [
     "КОТ", "ДОМ", "МЯЧ", "ЛЕС", "СЫР", "НОС", "РОТ", "СОН",
     "ЛУК", "РАК", "СОК", "МАК", "БЫК", "ВОЛ", "ЖУК", "ДУБ",
     "МИР", "ШАР", "ДРОН", "СВЕТ"
   ];
+  
   const WORDS_4_6 = [
-    "РОБОТ", "МЫШЬ", "КЛИК", "ЭКРАН", "ПЛЮС", "КРОТ", "СЛОН", "ТИГР",
-    "ЗУБР", "КЛЮЧ", "СТОЛ", "ОКНО", "ДВЕРЬ", "КНИГА", "РУЧКА",
-    "СЛОВО", "ПАРУС", "КОМПАС", "БУКВА", "ЗВУК", "ЛИСА", "ВОЛК"
+    "РОБОТ", "МЫШКА", "КЛАВИА", "ЭКРАН", "ПРОГРАМ",
+    "КОМПЬЮ", "МОНИТОР", "ПРИНТЕР", "КНОПКА", "ПАМЯТЬ",
+    "ФАЙЛИК", "СЕРВЕР", "КОДИНГ", "АЛГОРИТ", "ПРОЕКТ",
+    "ЗАДАЧКА", "МАССИВ", "ЦИКЛИК", "ФУНКЦИЯ", "ПЕРЕМЕН"
   ];
 
-  const RECORDS_KEY = 'typing_game_records_kids_v1';
+  const RECORDS_KEY = 'typing_game_records_kids_v3';
   const MAX_RECORDS = 5;
   let memoryRecords = [];
 
@@ -431,9 +519,17 @@
     if (!hasLocalStorage) return false;
     try { localStorage.setItem(RECORDS_KEY, JSON.stringify(records)); return true; } catch (e) { return false; }
   }
-  function addRecord(name, score, correct, totalTimeMs, avatarIndex) {
+  function addRecord(name, score, correct, totalTimeMs, avatarIndex, bonusCorrect) {
     const records = loadRecords();
-    records.push({ name, score, correct, totalTimeMs, avatarIndex, date: Date.now() });
+    records.push({ 
+      name, 
+      score, 
+      correct, 
+      bonusCorrect: bonusCorrect || 0,
+      totalTimeMs, 
+      avatarIndex, 
+      date: Date.now() 
+    });
     records.sort((a, b) => (b.score !== a.score) ? b.score - a.score : (a.totalTimeMs || 0) - (b.totalTimeMs || 0));
     return saveRecords(records.slice(0, MAX_RECORDS));
   }
@@ -468,13 +564,23 @@
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
   }
+  
+  // Обновлённая функция: теперь показывает реальные данные из лучшего рекорда
   function updateStatusBar() {
     const records = loadRecords();
     const best = records.length ? records[0] : null;
-    document.getElementById('statusPassed').textContent = '0 / 17';
-    document.getElementById('statusBonus').textContent = '0 / 5';
-    document.getElementById('statusBest').textContent = best ? best.score : '—';
-    document.getElementById('statusTime').textContent = best && best.totalTimeMs ? formatTime(best.totalTimeMs) : '—';
+    
+    if (best) {
+      document.getElementById('statusPassed').textContent = (best.correct || 0) + ' / 17';
+      document.getElementById('statusBonus').textContent = (best.bonusCorrect || 0) + ' / 5';
+      document.getElementById('statusBest').textContent = best.score;
+      document.getElementById('statusTime').textContent = best.totalTimeMs ? formatTime(best.totalTimeMs) : '—';
+    } else {
+      document.getElementById('statusPassed').textContent = '0 / 17';
+      document.getElementById('statusBonus').textContent = '0 / 5';
+      document.getElementById('statusBest').textContent = '—';
+      document.getElementById('statusTime').textContent = '—';
+    }
   }
 
   const audioCtx = window.AudioContext ? new (window.AudioContext || window.webkitAudioContext)() : null;
@@ -491,10 +597,10 @@
     osc.start(audioCtx.currentTime + delay); osc.stop(audioCtx.currentTime + delay + duration);
   }
   const soundCorrect = () => { playTone(660, 0.12); playTone(880, 0.18, 'sine', 0.12, 0.1); };
-  const soundWrong   = () => { playTone(300, 0.15, 'sine', 0.08); playTone(250, 0.15, 'sine', 0.07, 0.1); }; // Мягкий "упс"
+  const soundWrong   = () => { playTone(300, 0.15, 'sine', 0.08); playTone(250, 0.15, 'sine', 0.07, 0.1); };
   const soundShow    = () => playTone(440, 0.08, 'sine', 0.07);
   const soundEnd     = () => [523, 659, 784, 1047].forEach((f, i) => playTone(f, 0.2, 'sine', 0.1, i * 0.15));
-  const soundKey     = () => playTone(800, 0.03, 'square', 0.03); // Тихий клик клавиши
+  const soundKey     = () => playTone(800, 0.03, 'square', 0.03);
 
   const startScreen = document.getElementById('startScreen');
   const gameScreen = document.getElementById('gameScreen');
@@ -528,7 +634,7 @@
   const resumeBtn = document.getElementById('resumeBtn');
   const quitFromPauseBtn = document.getElementById('quitFromPauseBtn');
 
-  let score = 0, round = 0, correctCount = 0;
+  let score = 0, round = 0, correctCount = 0, bonusCorrectCount = 0;
   let currentWord = '', expectedAnswer = '';
   let isBonus = false;
   let timerInterval = null, showTimeout = null, hintTimeout = null, extraTimeout = null;
@@ -538,6 +644,7 @@
   let gameStartTime = 0, totalPausedMs = 0, pauseStartTime = 0, finalTimeMs = 0;
   let used3 = {}, used46 = {}, usedBonus3 = {};
   let selectedAvatar = 0;
+  let inputLocked = false;
 
   totalRoundsEl.textContent = TOTAL_ROUNDS;
   updateStatusBar();
@@ -549,7 +656,8 @@
       btn.className = 'avatar-option';
       btn.textContent = emoji;
       if (i === selectedAvatar) btn.classList.add('selected');
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
         selectedAvatar = i;
         avatarGrid.querySelectorAll('.avatar-option').forEach((el, idx) => el.classList.toggle('selected', idx === i));
         playTone(600, 0.06, 'sine', 0.06);
@@ -600,7 +708,8 @@
 
   function startGame() {
     if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-    score = 0; round = 0; correctCount = 0; recordSaved = false; isPaused = false;
+    score = 0; round = 0; correctCount = 0; bonusCorrectCount = 0;
+    recordSaved = false; isPaused = false;
     resetWordUsage();
     scoreEl.textContent = '0';
     buildProgressDots();
@@ -610,6 +719,7 @@
   }
 
   function nextRound() {
+    if (inputLocked) return;
     if (round >= TOTAL_ROUNDS) { endGame(); return; }
     round++;
     isBonus = round > NORMAL_ROUNDS;
@@ -649,7 +759,17 @@
 
   function startInputPhase() {
     currentPhase = 'input';
-    answerInput.disabled = false; answerInput.focus(); submitBtn.disabled = false; accepting = true;
+    answerInput.disabled = false; 
+    submitBtn.disabled = false; 
+    accepting = true;
+    inputLocked = false;
+    
+    setTimeout(() => {
+      if (!isPaused && accepting) {
+        answerInput.focus();
+      }
+    }, 100);
+    
     const inputTime = isBonus ? INPUT_TIME_BONUS : INPUT_TIME_NORMAL;
     phaseTotal = inputTime; phaseDeadline = Date.now() + inputTime; phaseRemaining = inputTime;
     timerFill.style.transition = 'none'; timerFill.style.width = '100%';
@@ -673,7 +793,6 @@
     }, 50);
   }
 
-  // Проверка в реальном времени (дружелюбная)
   answerInput.addEventListener('input', (e) => {
     if (!accepting) return;
     const val = e.target.value.toUpperCase();
@@ -696,9 +815,12 @@
     }
   });
 
-  // Тихий клик при нажатии клавиш
-  answerInput.addEventListener('keydown', () => {
+  answerInput.addEventListener('keydown', (e) => {
     if (accepting) soundKey();
+    if (e.key === 'Enter') { 
+      e.preventDefault(); 
+      if (!inputLocked) checkAnswer(false);
+    }
   });
 
   function startExtraPhase() {
@@ -742,7 +864,10 @@
         startInputPhase();
       }, phaseRemaining);
     } else if (currentPhase === 'input' || currentPhase === 'extra') {
-      answerInput.disabled = false; submitBtn.disabled = false; accepting = true; answerInput.focus();
+      answerInput.disabled = false; submitBtn.disabled = false; accepting = true;
+      setTimeout(() => {
+        if (!isPaused && accepting) answerInput.focus();
+      }, 100);
       phaseDeadline = Date.now() + phaseRemaining;
       timerFill.style.transition = 'width ' + phaseRemaining + 'ms linear'; timerFill.style.width = '0%';
       
@@ -761,7 +886,8 @@
   }
 
   function checkAnswer(timeout) {
-    if (!accepting) return;
+    if (!accepting || inputLocked) return;
+    inputLocked = true;
     accepting = false; clearAllTimers(); answerInput.disabled = true; submitBtn.disabled = true;
     const userAnswer = answerInput.value.trim().toUpperCase();
     const timeLeft = phaseDeadline - Date.now();
@@ -770,13 +896,17 @@
       messageEl.textContent = 'Ничего страшного, идём дальше!'; messageEl.className = 'message fail'; soundWrong();
     } else if (userAnswer === expectedAnswer) {
       if (extraPhase) {
-        score += 3; correctCount++; scoreEl.textContent = score;
+        score += 3; correctCount++; 
+        if (isBonus) bonusCorrectCount++;
+        scoreEl.textContent = score;
         messageEl.textContent = 'Молодец, что дописал! +3 балла'; messageEl.className = 'message ok';
         soundCorrect();
       } else {
         const inputTime = isBonus ? INPUT_TIME_BONUS : INPUT_TIME_NORMAL;
         const fast = timeLeft >= inputTime - FAST_BONUS;
-        const pts = fast ? 10 : 5; score += pts; correctCount++; scoreEl.textContent = score;
+        const pts = fast ? 10 : 5; score += pts; correctCount++; 
+        if (isBonus) bonusCorrectCount++;
+        scoreEl.textContent = score;
         messageEl.textContent = fast ? '🚀 Отлично! +' + pts + ' очков!' : '👍 Верно! +' + pts;
         messageEl.className = 'message ok'; soundCorrect();
       }
@@ -791,6 +921,7 @@
       answerInput.classList.remove('ok-flash', 'shake');
       answerInput.style.borderColor = 'var(--line)';
       answerInput.style.background = '#fcfaf7';
+      inputLocked = false;
       if (round < TOTAL_ROUNDS) nextRound(); else endGame();
     }, 1500);
   }
@@ -803,19 +934,19 @@
     showScreen(endScreen);
     finalScoreEl.textContent = score; finalCorrectEl.textContent = correctCount;
     finalTimeEl.textContent = formatTime(finalTimeMs);
-    recordSaved = false; recordPrompt.classList.remove('hidden'); playerNameInput.value = ''; playerNameInput.focus();
+    recordSaved = false; recordPrompt.classList.remove('hidden'); playerNameInput.value = '';
+    setTimeout(() => playerNameInput.focus(), 100);
     soundEnd();
   }
 
   function saveCurrentRecord() {
     if (recordSaved) return;
     let name = playerNameInput.value.trim(); if (!name) name = 'Игрок';
-    const saved = addRecord(name, score, correctCount, finalTimeMs, selectedAvatar);
+    const saved = addRecord(name, score, correctCount, finalTimeMs, selectedAvatar, bonusCorrectCount);
     recordSaved = true; recordPrompt.classList.add('hidden');
     
+    // Обновляем статусную панель реальными данными
     updateStatusBar();
-    document.getElementById('statusPassed').textContent = '17 / 17';
-    document.getElementById('statusBonus').textContent = '5 / 5';
 
     setTimeout(() => { renderRecords(); showScreen(recordsScreen); }, 400);
   }
@@ -826,12 +957,18 @@
   startBtn.addEventListener('click', startGame);
   againBtn.addEventListener('click', startGame);
   showRecordsBtn.addEventListener('click', () => { renderRecords(); showScreen(recordsScreen); });
-  backFromRecordsBtn.addEventListener('click', () => { showScreen(startScreen); });
-  submitBtn.addEventListener('click', () => checkAnswer(false));
-  answerInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); checkAnswer(false); } });
+  backFromRecordsBtn.addEventListener('click', () => { 
+    updateStatusBar(); // Обновляем статус при возврате
+    showScreen(startScreen); 
+  });
+  submitBtn.addEventListener('click', () => { if (!inputLocked) checkAnswer(false); });
   pauseBtn.addEventListener('click', pauseGame);
   resumeBtn.addEventListener('click', resumeGame);
-  quitFromPauseBtn.addEventListener('click', () => { isPaused = false; clearAllTimers(); currentPhase = null; showScreen(startScreen); });
+  quitFromPauseBtn.addEventListener('click', () => { 
+    isPaused = false; clearAllTimers(); currentPhase = null; 
+    updateStatusBar();
+    showScreen(startScreen); 
+  });
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && !isPaused && currentPhase && !gameScreen.classList.contains('hidden')) pauseGame();
